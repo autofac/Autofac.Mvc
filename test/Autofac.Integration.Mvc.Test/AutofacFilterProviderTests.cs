@@ -5,11 +5,11 @@ using Autofac.Builder;
 
 namespace Autofac.Integration.Mvc.Test;
 
-public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> : IClassFixture<AutofacFilterTestContext>
+public abstract class AutofacFilterProviderTests<TFilter1, TFilter2, TFilterType> : IClassFixture<AutofacFilterTestContext>
     where TFilter1 : notnull, new()
     where TFilter2 : notnull, new()
 {
-    protected AutofacFilterBaseFixture(AutofacFilterTestContext testContext)
+    protected AutofacFilterProviderTests(AutofacFilterTestContext testContext)
     {
         this.TestContext = testContext;
     }
@@ -20,7 +20,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedFilterForImmediateBaseController()
+    public void GetFilters_ActionScopedFilterImmediateBaseController()
     {
         AssertSingleFilter(
             FilterScope.Action,
@@ -30,7 +30,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedFilterForMostBaseController()
+    public void GetFilters_ActionScopedFilterMostBaseController()
     {
         AssertSingleFilter(
             FilterScope.Action,
@@ -40,7 +40,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedFilterForReflectedActionDescriptor()
+    public void GetFilters_ActionScopedFilterReflectedActionDescriptor()
     {
         this.AssertSingleFilter(
             FilterScope.Action,
@@ -49,7 +49,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedFilterForReflectedAsyncActionDescriptor()
+    public void GetFilters_ActionScopedFilterReflectedAsyncActionDescriptor()
     {
         this.AssertSingleFilter(
             FilterScope.Action,
@@ -58,7 +58,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedFilterForTaskAsyncActionDescriptor()
+    public void GetFilters_ActionScopedFilterTaskAsyncActionDescriptor()
     {
         this.AssertSingleFilter(
             FilterScope.Action,
@@ -67,7 +67,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedOverrideFilterForImmediateBaseController()
+    public void GetFilters_ActionScopedOverrideFilterImmediateBaseController()
     {
         AssertOverrideFilter(
             this.TestContext.ReflectedActionDescriptor,
@@ -76,7 +76,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedOverrideFilterForMostBaseController()
+    public void GetFilters_ActionScopedOverrideFilterMostBaseController()
     {
         AssertOverrideFilter(
             this.TestContext.ReflectedActionDescriptor,
@@ -85,7 +85,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedOverrideFilterForReflectedActionDescriptor()
+    public void GetFilters_ActionScopedOverrideFilterReflectedActionDescriptor()
     {
         this.AssertOverrideFilter(
             this.TestContext.ReflectedActionDescriptor,
@@ -93,7 +93,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedOverrideFilterForReflectedAsyncActionDescriptor()
+    public void GetFilters_ActionScopedOverrideFilterReflectedAsyncActionDescriptor()
     {
         this.AssertOverrideFilter(
             this.TestContext.ReflectedAsyncActionDescriptor,
@@ -101,7 +101,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesActionScopedOverrideFilterForTaskAsyncActionDescriptor()
+    public void GetFilters_ActionScopedOverrideFilterTaskAsyncActionDescriptor()
     {
         this.AssertOverrideFilter(
             this.TestContext.TaskAsyncActionDescriptor,
@@ -109,7 +109,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesControllerScopedFilterForReflectedActionDescriptor()
+    public void GetFilters_ControllerScopedFilterReflectedActionDescriptor()
     {
         this.AssertSingleFilter(
             FilterScope.Controller,
@@ -118,7 +118,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesControllerScopedOverrideFilter()
+    public void GetFilters_ControllerScopedOverrideFilter()
     {
         this.AssertOverrideFilter(
             this.TestContext.ReflectedActionDescriptor,
@@ -126,7 +126,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesControllerScopedOverrideFilterForImmediateBaseController()
+    public void GetFilters_ControllerScopedOverrideFilterImmediateBaseController()
     {
         AssertOverrideFilter(
             this.TestContext.ReflectedActionDescriptor,
@@ -135,7 +135,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesControllerScopedOverrideFilterForMostBaseController()
+    public void GetFilters_ControllerScopedOverrideFilterMostBaseController()
     {
         AssertOverrideFilter(
             this.TestContext.ReflectedActionDescriptor,
@@ -144,7 +144,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesMultipleActionScopedFilters()
+    public void GetFilters_MultipleActionScopedFilters()
     {
         this.AssertMultipleFilters(
             FilterScope.Action,
@@ -153,7 +153,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesMultipleControllerScopedFilters()
+    public void GetFilters_MultipleControllerScopedFilters()
     {
         this.AssertMultipleFilters(
             FilterScope.Controller,
@@ -162,7 +162,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesRegisteredActionFilterOverrideForAction()
+    public void GetFilters_ActionScopedOverrideRegistration()
     {
         this.AssertFilterOverrideRegistration(
             FilterScope.Action,
@@ -172,7 +172,7 @@ public abstract class AutofacFilterBaseFixture<TFilter1, TFilter2, TFilterType> 
     }
 
     [Fact]
-    public void ResolvesRegisteredActionFilterOverrideForController()
+    public void GetFilters_ControllerScopedOverrideRegistration()
     {
         this.AssertFilterOverrideRegistration(
             FilterScope.Controller,

@@ -6,7 +6,7 @@ namespace Autofac.Integration.Mvc.Specification.Test;
 public class RequestLifetimeTests
 {
     [Fact]
-    public void EndLifetimeScopeDoesNotThrowExceptionWhenHttpContextNotAvailable()
+    public void EndLifetimeScopeWithoutHttpContextDoesNotThrow()
     {
         var container = new ContainerBuilder().Build();
         var provider = new RequestLifetimeScopeProvider(container);

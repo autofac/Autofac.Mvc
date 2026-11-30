@@ -6,9 +6,9 @@ using Autofac.Integration.Mvc.Test.Stubs;
 
 namespace Autofac.Integration.Mvc.Test;
 
-public class ActionFilterFixture : AutofacFilterBaseFixture<TestActionFilter, TestActionFilter2, IActionFilter>
+public class ActionFilterProviderTests : AutofacFilterProviderTests<TestActionFilter, TestActionFilter2, IActionFilter>
 {
-    public ActionFilterFixture(AutofacFilterTestContext testContext)
+    public ActionFilterProviderTests(AutofacFilterTestContext testContext)
         : base(testContext)
     {
     }

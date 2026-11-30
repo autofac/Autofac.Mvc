@@ -9,10 +9,10 @@ using Autofac.Integration.Mvc.Test.Stubs;
 
 namespace Autofac.Integration.Mvc.Test;
 
-public class RegistrationExtensionsFixture
+public class RegistrationExtensionsTests
 {
     [Fact]
-    public void AsActionFilterForActionScopedFilterAddsCorrectMetadata()
+    public void AsActionFilterFor_ActionScopedFilter()
     {
         AssertFilterRegistration<TestActionFilter, IActionFilter>(
             FilterScope.Action,
@@ -22,7 +22,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsActionFilterForActionScopedFilterThrowsExceptionForNullRegistration()
+    public void AsActionFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
             Autofac.Integration.Mvc.RegistrationExtensions.AsActionFilterFor<TestController>(
@@ -33,7 +33,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsActionFilterForControllerScopedFilterAddsCorrectMetadata()
+    public void AsActionFilterFor_ControllerScopedFilter()
     {
         AssertFilterRegistration<TestActionFilter, IActionFilter>(
             FilterScope.Controller,
@@ -43,7 +43,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsActionFilterForControllerScopedFilterThrowsExceptionForNullRegistration()
+    public void AsActionFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsActionFilterFor<TestController>(null!));
@@ -52,7 +52,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsActionFilterForRequiresActionSelector()
+    public void AsActionFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -61,7 +61,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsActionFilterForServiceTypeMustBeActionFilter()
+    public void AsActionFilterFor_ServiceTypeNotActionFilter()
     {
         var builder = new ContainerBuilder();
 
@@ -72,7 +72,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthenticationFilterForActionScopedFilterAddsCorrectMetadata()
+    public void AsAuthenticationFilterFor_ActionScopedFilter()
     {
         AssertFilterRegistration<TestAuthenticationFilter, IAuthenticationFilter>(
             FilterScope.Action,
@@ -82,7 +82,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthenticationFilterForActionScopedFilterThrowsExceptionForNullRegistration()
+    public void AsAuthenticationFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
             Autofac.Integration.Mvc.RegistrationExtensions.AsAuthenticationFilterFor<TestController>(
@@ -93,7 +93,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthenticationFilterForControllerScopedFilterAddsCorrectMetadata()
+    public void AsAuthenticationFilterFor_ControllerScopedFilter()
     {
         AssertFilterRegistration<TestAuthenticationFilter, IAuthenticationFilter>(
             FilterScope.Controller,
@@ -103,7 +103,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthenticationFilterForControllerScopedFilterThrowsExceptionForNullRegistration()
+    public void AsAuthenticationFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsAuthenticationFilterFor<TestController>(null!));
@@ -112,7 +112,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthenticationFilterForRequiresActionSelector()
+    public void AsAuthenticationFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -121,7 +121,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthenticationFilterForServiceTypeMustBeAuthenticationFilter()
+    public void AsAuthenticationFilterFor_ServiceTypeNotAuthenticationFilter()
     {
         var builder = new ContainerBuilder();
 
@@ -132,7 +132,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthorizationFilterForActionScopedFilterAddsCorrectMetadata()
+    public void AsAuthorizationFilterFor_ActionScopedFilter()
     {
         AssertFilterRegistration<TestAuthorizationFilter, IAuthorizationFilter>(
             FilterScope.Action,
@@ -142,7 +142,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthorizationFilterForActionScopedFilterThrowsExceptionForNullRegistration()
+    public void AsAuthorizationFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
             Autofac.Integration.Mvc.RegistrationExtensions.AsAuthorizationFilterFor<TestController>(
@@ -153,7 +153,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthorizationFilterForControllerScopedFilterAddsCorrectMetadata()
+    public void AsAuthorizationFilterFor_ControllerScopedFilter()
     {
         AssertFilterRegistration<TestAuthorizationFilter, IAuthorizationFilter>(
             FilterScope.Controller,
@@ -163,7 +163,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthorizationFilterForControllerScopedFilterThrowsExceptionForNullRegistration()
+    public void AsAuthorizationFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsAuthorizationFilterFor<TestController>(null!));
@@ -172,7 +172,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthorizationFilterForRequiresActionSelector()
+    public void AsAuthorizationFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -181,7 +181,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsAuthorizationFilterForServiceTypeMustBeAuthorizationFilter()
+    public void AsAuthorizationFilterFor_ServiceTypeNotAuthorizationFilter()
     {
         var builder = new ContainerBuilder();
 
@@ -192,7 +192,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsExceptionFilterForActionScopedFilterAddsCorrectMetadata()
+    public void AsExceptionFilterFor_ActionScopedFilter()
     {
         AssertFilterRegistration<TestExceptionFilter, IExceptionFilter>(
             FilterScope.Action,
@@ -202,7 +202,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsExceptionFilterForActionScopedFilterThrowsExceptionForNullRegistration()
+    public void AsExceptionFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
             Autofac.Integration.Mvc.RegistrationExtensions.AsExceptionFilterFor<TestController>(
@@ -213,7 +213,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsExceptionFilterForControllerScopedFilterAddsCorrectMetadata()
+    public void AsExceptionFilterFor_ControllerScopedFilter()
     {
         AssertFilterRegistration<TestExceptionFilter, IExceptionFilter>(
             FilterScope.Controller,
@@ -223,7 +223,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsExceptionFilterForControllerScopedFilterThrowsExceptionForNullRegistration()
+    public void AsExceptionFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsExceptionFilterFor<TestController>(null!));
@@ -232,7 +232,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsExceptionFilterForRequiresActionSelector()
+    public void AsExceptionFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -241,7 +241,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsExceptionFilterForServiceTypeMustBeExceptionFilter()
+    public void AsExceptionFilterFor_ServiceTypeNotExceptionFilter()
     {
         var builder = new ContainerBuilder();
 
@@ -252,7 +252,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsModelBinderForTypesThrowsExceptionForEmptyTypeList()
+    public void AsModelBinderForTypes_EmptyTypeList()
     {
         var types = new Type[0];
         var builder = new ContainerBuilder();
@@ -261,14 +261,14 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsModelBinderForTypesThrowsExceptionForNullRegistration()
+    public void AsModelBinderForTypes_NullRegistration()
     {
-        var registration = (IRegistrationBuilder<RegistrationExtensionsFixture, ConcreteReflectionActivatorData, SingleRegistrationStyle>)null!;
+        var registration = (IRegistrationBuilder<RegistrationExtensionsTests, ConcreteReflectionActivatorData, SingleRegistrationStyle>)null!;
         Assert.Throws<ArgumentNullException>(() => registration.AsModelBinderForTypes(typeof(TestModel1)));
     }
 
     [Fact]
-    public void AsModelBinderForTypesThrowsExceptionForNullTypeList()
+    public void AsModelBinderForTypes_NullTypeList()
     {
         var types = (Type[])null!;
         var builder = new ContainerBuilder();
@@ -277,7 +277,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsModelBinderForTypesThrowsExceptionWhenAllTypesNullInList()
+    public void AsModelBinderForTypes_AllTypesNull()
     {
         var builder = new ContainerBuilder();
         var registration = builder.RegisterType<TestModelBinder>();
@@ -285,7 +285,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsResultFilterForActionScopedFilterAddsCorrectMetadata()
+    public void AsResultFilterFor_ActionScopedFilter()
     {
         AssertFilterRegistration<TestResultFilter, IResultFilter>(
             FilterScope.Action,
@@ -295,7 +295,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsResultFilterForActionScopedFilterThrowsExceptionForNullRegistration()
+    public void AsResultFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
             Autofac.Integration.Mvc.RegistrationExtensions.AsResultFilterFor<TestController>(
@@ -306,7 +306,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsResultFilterForControllerScopedFilterAddsCorrectMetadata()
+    public void AsResultFilterFor_ControllerScopedFilter()
     {
         AssertFilterRegistration<TestResultFilter, IResultFilter>(
             FilterScope.Controller,
@@ -316,7 +316,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsResultFilterForControllerScopedFilterThrowsExceptionForNullRegistration()
+    public void AsResultFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsResultFilterFor<TestController>(null!));
@@ -325,7 +325,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsResultFilterForRequiresActionSelector()
+    public void AsResultFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -334,7 +334,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsResultFilterForServiceTypeMustBeResultFilter()
+    public void AsResultFilterFor_ServiceTypeNotResultFilter()
     {
         var builder = new ContainerBuilder();
 
@@ -345,7 +345,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void CacheInSessionThrowsExceptionForNullRegistration()
+    public void CacheInSession_NullRegistration()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.CacheInSession<object, SimpleActivatorData, SingleRegistrationStyle>(null!));
@@ -354,7 +354,7 @@ public class RegistrationExtensionsFixture
 
     // Action filter override
     [Fact]
-    public void OverrideActionFilterForRequiresActionSelector()
+    public void OverrideActionFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -364,7 +364,7 @@ public class RegistrationExtensionsFixture
 
     // Authentication filter override
     [Fact]
-    public void OverrideAuthenticationFilterForRequiresActionSelector()
+    public void OverrideAuthenticationFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -374,7 +374,7 @@ public class RegistrationExtensionsFixture
 
     // Authorization filter override
     [Fact]
-    public void OverrideAuthorizationFilterForRequiresActionSelector()
+    public void OverrideAuthorizationFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -384,7 +384,7 @@ public class RegistrationExtensionsFixture
 
     // Exception filter override
     [Fact]
-    public void OverrideExceptionFilterForRequiresActionSelector()
+    public void OverrideExceptionFilterFor_NullActionSelector()
     {
         var builder = new ContainerBuilder();
         var exception = Assert.Throws<ArgumentNullException>(
@@ -393,7 +393,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void RegisterFilterProviderThrowsExceptionForNullBuilder()
+    public void RegisterFilterProvider_NullBuilder()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.RegisterFilterProvider(null!));
@@ -401,7 +401,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void RegisterModelBinderProviderThrowsExceptionForNullBuilder()
+    public void RegisterModelBinderProvider_NullBuilder()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.RegisterModelBinderProvider(null!));
@@ -409,7 +409,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void RegisterModelBindersThrowsExceptionForNullAssemblies()
+    public void RegisterModelBinders_NullAssemblies()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => new ContainerBuilder().RegisterModelBinders(null!));
@@ -417,7 +417,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void RegisterModelBindersThrowsExceptionForNullBuilder()
+    public void RegisterModelBinders_NullBuilder()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.RegisterModelBinders(null!, Assembly.GetExecutingAssembly()));

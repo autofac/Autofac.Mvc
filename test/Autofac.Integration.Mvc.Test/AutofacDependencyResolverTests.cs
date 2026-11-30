@@ -6,7 +6,7 @@ namespace Autofac.Integration.Mvc.Test;
 public class AutofacDependencyResolverTests : IClassFixture<DependencyResolverReplacementContext>
 {
     [Fact]
-    public void NullConfigurationActionThrowsException()
+    public void Ctor_NullConfigurationAction()
     {
         var container = new ContainerBuilder().Build();
 
@@ -20,7 +20,7 @@ public class AutofacDependencyResolverTests : IClassFixture<DependencyResolverRe
     }
 
     [Fact]
-    public void NullContainerThrowsException()
+    public void Ctor_NullContainer()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => new AutofacDependencyResolver(null!));
@@ -40,7 +40,7 @@ public class AutofacDependencyResolverTests : IClassFixture<DependencyResolverRe
     }
 
     [Fact]
-    public void NullLifetimeScopeProviderThrowsException()
+    public void Ctor_NullLifetimeScopeProvider()
     {
         var container = new ContainerBuilder().Build();
 

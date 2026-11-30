@@ -7,7 +7,7 @@ using System.Web.Routing;
 
 namespace Autofac.Integration.Mvc.Specification.Test;
 
-public class AutofacWebTypesModuleFixture
+public class WebTypesModuleTests
 {
     [Theory]
     [InlineData(typeof(HttpContextBase))]

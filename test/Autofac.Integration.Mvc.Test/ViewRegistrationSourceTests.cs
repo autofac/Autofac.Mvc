@@ -6,7 +6,7 @@ namespace Autofac.Integration.Mvc.Test;
 public class ViewRegistrationSourceTests
 {
     [Fact]
-    public void IsNotAdapterForIndividualComponents()
+    public void IsAdapterForIndividualComponents_NewInstance()
     {
         Assert.False(new ViewRegistrationSource().IsAdapterForIndividualComponents);
     }

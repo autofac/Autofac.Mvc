@@ -3,17 +3,17 @@
 
 namespace Autofac.Integration.Mvc.Test;
 
-public class RequestLifetimeScopeProviderFixture
+public class RequestLifetimeScopeProviderTests
 {
     [Fact]
-    public void ContainerMustBeProvided()
+    public void Ctor_NullContainer()
     {
         var exception = Assert.Throws<ArgumentNullException>(() => new RequestLifetimeScopeProvider(null!));
         Assert.Equal("container", exception.ParamName);
     }
 
     [Fact]
-    public void MeaningfulExceptionThrowWhenHttpContextNotAvailable()
+    public void GetLifetimeScope_HttpContextNotAvailable()
     {
         var container = new ContainerBuilder().Build();
         var provider = new RequestLifetimeScopeProvider(container);
@@ -22,7 +22,7 @@ public class RequestLifetimeScopeProviderFixture
     }
 
     [Fact]
-    public void ProviderRegisteredWithHttpModule()
+    public void Ctor_ValidContainer()
     {
         var container = new ContainerBuilder().Build();
         var provider = new RequestLifetimeScopeProvider(container);

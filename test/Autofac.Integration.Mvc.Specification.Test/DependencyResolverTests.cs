@@ -3,7 +3,7 @@
 
 namespace Autofac.Integration.Mvc.Specification.Test;
 
-public class AutofacDependencyResolverFixture : IClassFixture<DependencyResolverReplacementContext>
+public class DependencyResolverTests : IClassFixture<DependencyResolverReplacementContext>
 {
     [Fact]
     public void ApplicationContainerExposed()

@@ -3,17 +3,17 @@
 
 namespace Autofac.Integration.Mvc.Test;
 
-public class RequestLifetimeHttpModuleFixture
+public class RequestLifetimeHttpModuleTests
 {
     [Fact]
-    public void CannotSetNullLifetimeScopeProvider()
+    public void SetLifetimeScopeProvider_NullLifetimeScopeProvider()
     {
         var exception = Assert.Throws<ArgumentNullException>(() => RequestLifetimeHttpModule.SetLifetimeScopeProvider(null!));
         Assert.Equal("lifetimeScopeProvider", exception.ParamName);
     }
 
     [Fact]
-    public void CanSetNonNullLifetimeScopeProvider()
+    public void SetLifetimeScopeProvider_NonNullLifetimeScopeProvider()
     {
         var provider = Substitute.For<ILifetimeScopeProvider>();
         RequestLifetimeHttpModule.SetLifetimeScopeProvider(provider);

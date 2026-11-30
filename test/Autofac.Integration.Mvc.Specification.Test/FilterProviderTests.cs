@@ -7,7 +7,7 @@ using Autofac.Integration.Mvc.Specification.Test.Stubs;
 
 namespace Autofac.Integration.Mvc.Specification.Test;
 
-public class AutofacFilterProviderFixture : IClassFixture<DependencyResolverReplacementContext>
+public class FilterProviderTests : IClassFixture<DependencyResolverReplacementContext>
 {
     private readonly string _actionName;
 
@@ -19,7 +19,7 @@ public class AutofacFilterProviderFixture : IClassFixture<DependencyResolverRepl
 
     private readonly ReflectedActionDescriptor _reflectedActionDescriptor;
 
-    public AutofacFilterProviderFixture()
+    public FilterProviderTests()
     {
         this._baseControllerContext = new ControllerContext { Controller = new TestController() };
         this._baseMethodInfo = TestController.GetAction1MethodInfo<TestController>();

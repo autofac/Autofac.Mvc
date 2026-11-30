@@ -7,9 +7,9 @@ using Autofac.Integration.Mvc.Test.Stubs;
 
 namespace Autofac.Integration.Mvc.Test;
 
-public class AuthenticationFilterFixture : AutofacFilterBaseFixture<TestAuthenticationFilter, TestAuthenticationFilter2, IAuthenticationFilter>
+public class AuthenticationFilterProviderTests : AutofacFilterProviderTests<TestAuthenticationFilter, TestAuthenticationFilter2, IAuthenticationFilter>
 {
-    public AuthenticationFilterFixture(AutofacFilterTestContext testContext)
+    public AuthenticationFilterProviderTests(AutofacFilterTestContext testContext)
         : base(testContext)
     {
     }

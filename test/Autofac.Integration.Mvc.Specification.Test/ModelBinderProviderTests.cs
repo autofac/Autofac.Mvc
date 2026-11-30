@@ -7,7 +7,7 @@ using Autofac.Integration.Mvc.Specification.Test.Stubs;
 
 namespace Autofac.Integration.Mvc.Specification.Test;
 
-public class AutofacModelBinderProviderFixture
+public class ModelBinderProviderTests
 {
     [Fact]
     public void ModelBinderHasDependenciesInjected()

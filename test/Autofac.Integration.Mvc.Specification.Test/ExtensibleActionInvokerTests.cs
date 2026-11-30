@@ -3,9 +3,9 @@
 
 namespace Autofac.Integration.Mvc.Specification.Test;
 
-public class ExtensibleActionInvokerFixture : IClassFixture<ExtensibleActionInvokerTestContext>
+public class ExtensibleActionInvokerTests : IClassFixture<ExtensibleActionInvokerTestContext>
 {
-    public ExtensibleActionInvokerFixture(ExtensibleActionInvokerTestContext testContext)
+    public ExtensibleActionInvokerTests(ExtensibleActionInvokerTestContext testContext)
     {
         this.TestContext = testContext;
     }
@@ -16,7 +16,7 @@ public class ExtensibleActionInvokerFixture : IClassFixture<ExtensibleActionInvo
     }
 
     [Fact]
-    public void ActionInjection_DependencyRegistered_ServiceResolved()
+    public void ActionParameterIsResolvedWithoutPropertyInjection()
     {
         var invoker = this.TestContext.Container.Resolve<IActionInvoker>();
         invoker.InvokeAction(this.TestContext.ControllerContext, "Index");

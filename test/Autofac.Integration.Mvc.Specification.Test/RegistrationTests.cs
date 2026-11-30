@@ -61,7 +61,7 @@ public class RegistrationTests
     }
 
     [Fact]
-    public void InjectsInvoker()
+    public void InjectActionInvokerSetsControllerActionInvoker()
     {
         var builder = new ContainerBuilder();
         builder.RegisterControllers(GetType().Assembly)
@@ -74,7 +74,7 @@ public class RegistrationTests
     }
 
     [Fact]
-    public void InvokesCustomActivating()
+    public void CustomActivatingHandlerRunsForResolvedController()
     {
         var builder = new ContainerBuilder();
         builder.RegisterControllers(GetType().Assembly)

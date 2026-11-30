@@ -3,16 +3,16 @@
 
 namespace Autofac.Integration.Mvc.Test;
 
-public class ModelBinderTypeAttributeFixture
+public class ModelBinderTypeAttributeTests
 {
     [Fact]
-    public void NullTargetTypesThrowsException()
+    public void Ctor_NullTargetTypes()
     {
         Assert.Throws<ArgumentNullException>(() => new ModelBinderTypeAttribute((Type[])null!));
     }
 
     [Fact]
-    public void NullTargetTypeThrowsException()
+    public void Ctor_NullTargetType()
     {
         Assert.Throws<ArgumentNullException>(() => new ModelBinderTypeAttribute((Type)null!));
     }

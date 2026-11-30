@@ -6,7 +6,7 @@ using Autofac.Integration.Mvc.Specification.Test.Stubs;
 
 namespace Autofac.Integration.Mvc.Specification.Test;
 
-public class ViewRegistrationSourceFixture
+public class ViewRegistrationTests
 {
     [Fact]
     public void RegistrationFoundForViewMasterPageWithModel()
