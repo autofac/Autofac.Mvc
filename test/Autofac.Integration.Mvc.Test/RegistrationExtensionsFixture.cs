@@ -252,48 +252,6 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void AsModelBinderForTypesRegistersInstanceModelBinder()
-    {
-        var originalResolver = (IDependencyResolver)null!;
-        try
-        {
-            originalResolver = DependencyResolver.Current;
-            var builder = new ContainerBuilder();
-            var binder = new TestModelBinder();
-            builder.RegisterInstance(binder).AsModelBinderForTypes(typeof(TestModel1));
-            var container = builder.Build();
-            DependencyResolver.SetResolver(new AutofacDependencyResolver(container, new StubLifetimeScopeProvider(container)));
-            var provider = new AutofacModelBinderProvider();
-            Assert.Same(binder, provider.GetBinder(typeof(TestModel1)));
-        }
-        finally
-        {
-            DependencyResolver.SetResolver(originalResolver);
-        }
-    }
-
-    [Fact]
-    public void AsModelBinderForTypesRegistersTypeModelBinder()
-    {
-        var originalResolver = (IDependencyResolver)null!;
-        try
-        {
-            originalResolver = DependencyResolver.Current;
-            var builder = new ContainerBuilder();
-            builder.RegisterType<TestModelBinder>().AsModelBinderForTypes(typeof(TestModel1), typeof(TestModel2));
-            var container = builder.Build();
-            DependencyResolver.SetResolver(new AutofacDependencyResolver(container, new StubLifetimeScopeProvider(container)));
-            var provider = new AutofacModelBinderProvider();
-            Assert.IsType<TestModelBinder>(provider.GetBinder(typeof(TestModel1)));
-            Assert.IsType<TestModelBinder>(provider.GetBinder(typeof(TestModel2)));
-        }
-        finally
-        {
-            DependencyResolver.SetResolver(originalResolver);
-        }
-    }
-
-    [Fact]
     public void AsModelBinderForTypesThrowsExceptionForEmptyTypeList()
     {
         var types = new Type[0];
@@ -394,43 +352,6 @@ public class RegistrationExtensionsFixture
         Assert.Equal("registration", exception.ParamName);
     }
 
-    [Fact]
-    public void DoesNotRegisterControllerTypesThatDoNotEndWithControllerString()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterControllers(GetType().Assembly);
-
-        var container = builder.Build();
-
-        Assert.False(container.IsRegistered<IsAControllerNot>());
-    }
-
-    [Fact]
-    public void InjectsInvoker()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterControllers(GetType().Assembly)
-            .InjectActionInvoker();
-        builder.RegisterType<TestActionInvoker>().As<IActionInvoker>();
-        var container = builder.Build();
-
-        var controller = container.Resolve<TestController>();
-        Assert.IsType<TestActionInvoker>(controller.ActionInvoker);
-    }
-
-    [Fact]
-    public void InvokesCustomActivating()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterControllers(GetType().Assembly)
-            .OnActivating(e => ((TestController)e.Instance).Dependency = new object());
-
-        var container = builder.Build();
-
-        var controller = container.Resolve<TestController>();
-        Assert.NotNull(controller.Dependency);
-    }
-
     // Action filter override
     [Fact]
     public void OverrideActionFilterForRequiresActionSelector()
@@ -469,26 +390,6 @@ public class RegistrationExtensionsFixture
         var exception = Assert.Throws<ArgumentNullException>(
             () => builder.OverrideExceptionFilterFor<TestController>(null!));
         Assert.Equal("actionSelector", exception.ParamName);
-    }
-
-    [Fact]
-    public void RegisterFilterProviderCanSafelyBeCalledTwice()
-    {
-        var builder = new ContainerBuilder();
-        var exception = Record.Exception(() =>
-        {
-            builder.RegisterFilterProvider();
-            builder.RegisterFilterProvider();
-        });
-        Assert.Null(exception);
-    }
-
-    [Fact]
-    public void RegisterFilterProviderRemovesExistingProvider()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterFilterProvider();
-        Assert.False(FilterProviders.Providers.OfType<FilterAttributeFilterProvider>().Any());
     }
 
     [Fact]

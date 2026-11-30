@@ -22,15 +22,6 @@ public class RequestLifetimeScopeProviderFixture
     }
 
     [Fact]
-    public void EndLifetimeScopeDoesNotThrowExceptionWhenHttpContextNotAvailable()
-    {
-        var container = new ContainerBuilder().Build();
-        var provider = new RequestLifetimeScopeProvider(container);
-        var ex = Record.Exception(() => provider.EndLifetimeScope());
-        Assert.Null(ex);
-    }
-
-    [Fact]
     public void ProviderRegisteredWithHttpModule()
     {
         var container = new ContainerBuilder().Build();

@@ -57,11 +57,6 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="ViewRegistrationSourceFixture.cs">
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\..\src\Autofac.Integration.Mvc\Autofac.Integration.Mvc.csproj" />
   </ItemGroup>
 </Project>

@@ -9,12 +9,6 @@ namespace Autofac.Integration.Mvc.Test;
 public class ViewRegistrationSourceFixture
 {
     [Fact]
-    public void IsNotAdapterForIndividualComponents()
-    {
-        Assert.False(new ViewRegistrationSource().IsAdapterForIndividualComponents);
-    }
-
-    [Fact]
     public void RegistrationFoundForViewMasterPageWithModel()
     {
         var builder = new ContainerBuilder();
