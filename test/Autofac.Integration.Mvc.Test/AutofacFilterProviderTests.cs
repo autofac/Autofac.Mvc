@@ -109,6 +109,16 @@ public abstract class AutofacFilterProviderTests<TFilter1, TFilter2, TFilterType
     }
 
     [Fact]
+    public void GetFilters_ActionScopedOverrideRegistration()
+    {
+        this.AssertFilterOverrideRegistration(
+            FilterScope.Action,
+            this.TestContext.ReflectedActionDescriptor,
+            this.ConfigureActionOverrideRegistration(),
+            this.TestContext.BaseControllerContext);
+    }
+
+    [Fact]
     public void GetFilters_ControllerScopedFilterReflectedActionDescriptor()
     {
         this.AssertSingleFilter(
@@ -144,6 +154,16 @@ public abstract class AutofacFilterProviderTests<TFilter1, TFilter2, TFilterType
     }
 
     [Fact]
+    public void GetFilters_ControllerScopedOverrideRegistration()
+    {
+        this.AssertFilterOverrideRegistration(
+            FilterScope.Controller,
+            this.TestContext.ReflectedActionDescriptor,
+            this.ConfigureControllerOverrideRegistration(),
+            this.TestContext.BaseControllerContext);
+    }
+
+    [Fact]
     public void GetFilters_MultipleActionScopedFilters()
     {
         this.AssertMultipleFilters(
@@ -159,26 +179,6 @@ public abstract class AutofacFilterProviderTests<TFilter1, TFilter2, TFilterType
             FilterScope.Controller,
             this.ConfigureFirstControllerRegistration(),
             this.ConfigureSecondControllerRegistration());
-    }
-
-    [Fact]
-    public void GetFilters_ActionScopedOverrideRegistration()
-    {
-        this.AssertFilterOverrideRegistration(
-            FilterScope.Action,
-            this.TestContext.ReflectedActionDescriptor,
-            this.ConfigureActionOverrideRegistration(),
-            this.TestContext.BaseControllerContext);
-    }
-
-    [Fact]
-    public void GetFilters_ControllerScopedOverrideRegistration()
-    {
-        this.AssertFilterOverrideRegistration(
-            FilterScope.Controller,
-            this.TestContext.ReflectedActionDescriptor,
-            this.ConfigureControllerOverrideRegistration(),
-            this.TestContext.BaseControllerContext);
     }
 
     protected abstract Action<ContainerBuilder> ConfigureActionFilterOverride();

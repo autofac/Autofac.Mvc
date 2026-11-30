@@ -50,6 +50,19 @@ public class RegistrationTests
     }
 
     [Fact]
+    public void CustomActivatingHandlerRunsForResolvedController()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterControllers(GetType().Assembly)
+            .OnActivating(e => ((TestController)e.Instance).Dependency = new object());
+
+        var container = builder.Build();
+
+        var controller = container.Resolve<TestController>();
+        Assert.NotNull(controller.Dependency);
+    }
+
+    [Fact]
     public void DoesNotRegisterControllerTypesThatDoNotEndWithControllerString()
     {
         var builder = new ContainerBuilder();
@@ -71,19 +84,6 @@ public class RegistrationTests
 
         var controller = container.Resolve<TestController>();
         Assert.IsType<TestActionInvoker>(controller.ActionInvoker);
-    }
-
-    [Fact]
-    public void CustomActivatingHandlerRunsForResolvedController()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterControllers(GetType().Assembly)
-            .OnActivating(e => ((TestController)e.Instance).Dependency = new object());
-
-        var container = builder.Build();
-
-        var controller = container.Resolve<TestController>();
-        Assert.NotNull(controller.Dependency);
     }
 
     [Fact]

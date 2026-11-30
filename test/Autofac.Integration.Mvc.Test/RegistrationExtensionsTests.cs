@@ -22,6 +22,25 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
+    public void AsActionFilterFor_ControllerScopedFilter()
+    {
+        AssertFilterRegistration<TestActionFilter, IActionFilter>(
+            FilterScope.Controller,
+            null,
+            r => r.AsActionFilterFor<TestController>(20),
+            AutofacFilterProvider.ActionFilterMetadataKey);
+    }
+
+    [Fact]
+    public void AsActionFilterFor_NullActionSelector()
+    {
+        var builder = new ContainerBuilder();
+        var exception = Assert.Throws<ArgumentNullException>(
+            () => builder.Register(c => new TestActionFilter()).AsActionFilterFor<TestController>(null!));
+        Assert.Equal("actionSelector", exception.ParamName);
+    }
+
+    [Fact]
     public void AsActionFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
@@ -33,31 +52,12 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
-    public void AsActionFilterFor_ControllerScopedFilter()
-    {
-        AssertFilterRegistration<TestActionFilter, IActionFilter>(
-            FilterScope.Controller,
-            null,
-            r => r.AsActionFilterFor<TestController>(20),
-            AutofacFilterProvider.ActionFilterMetadataKey);
-    }
-
-    [Fact]
     public void AsActionFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsActionFilterFor<TestController>(null!));
 
         Assert.Equal("registration", exception.ParamName);
-    }
-
-    [Fact]
-    public void AsActionFilterFor_NullActionSelector()
-    {
-        var builder = new ContainerBuilder();
-        var exception = Assert.Throws<ArgumentNullException>(
-            () => builder.Register(c => new TestActionFilter()).AsActionFilterFor<TestController>(null!));
-        Assert.Equal("actionSelector", exception.ParamName);
     }
 
     [Fact]
@@ -82,6 +82,25 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
+    public void AsAuthenticationFilterFor_ControllerScopedFilter()
+    {
+        AssertFilterRegistration<TestAuthenticationFilter, IAuthenticationFilter>(
+            FilterScope.Controller,
+            null,
+            r => r.AsAuthenticationFilterFor<TestController>(20),
+            AutofacFilterProvider.AuthenticationFilterMetadataKey);
+    }
+
+    [Fact]
+    public void AsAuthenticationFilterFor_NullActionSelector()
+    {
+        var builder = new ContainerBuilder();
+        var exception = Assert.Throws<ArgumentNullException>(
+            () => builder.Register(c => new TestAuthenticationFilter()).AsAuthenticationFilterFor<TestController>(null!));
+        Assert.Equal("actionSelector", exception.ParamName);
+    }
+
+    [Fact]
     public void AsAuthenticationFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
@@ -93,31 +112,12 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
-    public void AsAuthenticationFilterFor_ControllerScopedFilter()
-    {
-        AssertFilterRegistration<TestAuthenticationFilter, IAuthenticationFilter>(
-            FilterScope.Controller,
-            null,
-            r => r.AsAuthenticationFilterFor<TestController>(20),
-            AutofacFilterProvider.AuthenticationFilterMetadataKey);
-    }
-
-    [Fact]
     public void AsAuthenticationFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsAuthenticationFilterFor<TestController>(null!));
 
         Assert.Equal("registration", exception.ParamName);
-    }
-
-    [Fact]
-    public void AsAuthenticationFilterFor_NullActionSelector()
-    {
-        var builder = new ContainerBuilder();
-        var exception = Assert.Throws<ArgumentNullException>(
-            () => builder.Register(c => new TestAuthenticationFilter()).AsAuthenticationFilterFor<TestController>(null!));
-        Assert.Equal("actionSelector", exception.ParamName);
     }
 
     [Fact]
@@ -142,6 +142,25 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
+    public void AsAuthorizationFilterFor_ControllerScopedFilter()
+    {
+        AssertFilterRegistration<TestAuthorizationFilter, IAuthorizationFilter>(
+            FilterScope.Controller,
+            null,
+            r => r.AsAuthorizationFilterFor<TestController>(20),
+            AutofacFilterProvider.AuthorizationFilterMetadataKey);
+    }
+
+    [Fact]
+    public void AsAuthorizationFilterFor_NullActionSelector()
+    {
+        var builder = new ContainerBuilder();
+        var exception = Assert.Throws<ArgumentNullException>(
+            () => builder.Register(c => new TestAuthorizationFilter()).AsAuthorizationFilterFor<TestController>(null!));
+        Assert.Equal("actionSelector", exception.ParamName);
+    }
+
+    [Fact]
     public void AsAuthorizationFilterFor_NullRegistrationActionScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(() =>
@@ -153,31 +172,12 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
-    public void AsAuthorizationFilterFor_ControllerScopedFilter()
-    {
-        AssertFilterRegistration<TestAuthorizationFilter, IAuthorizationFilter>(
-            FilterScope.Controller,
-            null,
-            r => r.AsAuthorizationFilterFor<TestController>(20),
-            AutofacFilterProvider.AuthorizationFilterMetadataKey);
-    }
-
-    [Fact]
     public void AsAuthorizationFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsAuthorizationFilterFor<TestController>(null!));
 
         Assert.Equal("registration", exception.ParamName);
-    }
-
-    [Fact]
-    public void AsAuthorizationFilterFor_NullActionSelector()
-    {
-        var builder = new ContainerBuilder();
-        var exception = Assert.Throws<ArgumentNullException>(
-            () => builder.Register(c => new TestAuthorizationFilter()).AsAuthorizationFilterFor<TestController>(null!));
-        Assert.Equal("actionSelector", exception.ParamName);
     }
 
     [Fact]
@@ -202,17 +202,6 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
-    public void AsExceptionFilterFor_NullRegistrationActionScoped()
-    {
-        var exception = Assert.Throws<ArgumentNullException>(() =>
-            Autofac.Integration.Mvc.RegistrationExtensions.AsExceptionFilterFor<TestController>(
-                null!,
-                c => c.Action1(default!)));
-
-        Assert.Equal("registration", exception.ParamName);
-    }
-
-    [Fact]
     public void AsExceptionFilterFor_ControllerScopedFilter()
     {
         AssertFilterRegistration<TestExceptionFilter, IExceptionFilter>(
@@ -220,15 +209,6 @@ public class RegistrationExtensionsTests
             null,
             r => r.AsExceptionFilterFor<TestController>(20),
             AutofacFilterProvider.ExceptionFilterMetadataKey);
-    }
-
-    [Fact]
-    public void AsExceptionFilterFor_NullRegistrationControllerScoped()
-    {
-        var exception = Assert.Throws<ArgumentNullException>(
-            () => Autofac.Integration.Mvc.RegistrationExtensions.AsExceptionFilterFor<TestController>(null!));
-
-        Assert.Equal("registration", exception.ParamName);
     }
 
     [Fact]
@@ -241,6 +221,26 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
+    public void AsExceptionFilterFor_NullRegistrationActionScoped()
+    {
+        var exception = Assert.Throws<ArgumentNullException>(() =>
+            Autofac.Integration.Mvc.RegistrationExtensions.AsExceptionFilterFor<TestController>(
+                null!,
+                c => c.Action1(default!)));
+
+        Assert.Equal("registration", exception.ParamName);
+    }
+
+    [Fact]
+    public void AsExceptionFilterFor_NullRegistrationControllerScoped()
+    {
+        var exception = Assert.Throws<ArgumentNullException>(
+            () => Autofac.Integration.Mvc.RegistrationExtensions.AsExceptionFilterFor<TestController>(null!));
+
+        Assert.Equal("registration", exception.ParamName);
+    }
+
+    [Fact]
     public void AsExceptionFilterFor_ServiceTypeNotExceptionFilter()
     {
         var builder = new ContainerBuilder();
@@ -249,6 +249,14 @@ public class RegistrationExtensionsTests
             () => builder.RegisterInstance(new object()).AsExceptionFilterFor<TestController>());
 
         Assert.Equal("registration", exception.ParamName);
+    }
+
+    [Fact]
+    public void AsModelBinderForTypes_AllTypesNull()
+    {
+        var builder = new ContainerBuilder();
+        var registration = builder.RegisterType<TestModelBinder>();
+        Assert.Throws<ArgumentException>(() => registration.AsModelBinderForTypes(null!, null!, null!));
     }
 
     [Fact]
@@ -277,14 +285,6 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
-    public void AsModelBinderForTypes_AllTypesNull()
-    {
-        var builder = new ContainerBuilder();
-        var registration = builder.RegisterType<TestModelBinder>();
-        Assert.Throws<ArgumentException>(() => registration.AsModelBinderForTypes(null!, null!, null!));
-    }
-
-    [Fact]
     public void AsResultFilterFor_ActionScopedFilter()
     {
         AssertFilterRegistration<TestResultFilter, IResultFilter>(
@@ -292,6 +292,25 @@ public class RegistrationExtensionsTests
             TestController.GetAction1MethodInfo<TestController>(),
             r => r.AsResultFilterFor<TestController>(c => c.Action1(default!), 20),
             AutofacFilterProvider.ResultFilterMetadataKey);
+    }
+
+    [Fact]
+    public void AsResultFilterFor_ControllerScopedFilter()
+    {
+        AssertFilterRegistration<TestResultFilter, IResultFilter>(
+            FilterScope.Controller,
+            null,
+            r => r.AsResultFilterFor<TestController>(20),
+            AutofacFilterProvider.ResultFilterMetadataKey);
+    }
+
+    [Fact]
+    public void AsResultFilterFor_NullActionSelector()
+    {
+        var builder = new ContainerBuilder();
+        var exception = Assert.Throws<ArgumentNullException>(
+            () => builder.Register(c => new TestResultFilter()).AsResultFilterFor<TestController>(null!));
+        Assert.Equal("actionSelector", exception.ParamName);
     }
 
     [Fact]
@@ -306,31 +325,12 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
-    public void AsResultFilterFor_ControllerScopedFilter()
-    {
-        AssertFilterRegistration<TestResultFilter, IResultFilter>(
-            FilterScope.Controller,
-            null,
-            r => r.AsResultFilterFor<TestController>(20),
-            AutofacFilterProvider.ResultFilterMetadataKey);
-    }
-
-    [Fact]
     public void AsResultFilterFor_NullRegistrationControllerScoped()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => Autofac.Integration.Mvc.RegistrationExtensions.AsResultFilterFor<TestController>(null!));
 
         Assert.Equal("registration", exception.ParamName);
-    }
-
-    [Fact]
-    public void AsResultFilterFor_NullActionSelector()
-    {
-        var builder = new ContainerBuilder();
-        var exception = Assert.Throws<ArgumentNullException>(
-            () => builder.Register(c => new TestResultFilter()).AsResultFilterFor<TestController>(null!));
-        Assert.Equal("actionSelector", exception.ParamName);
     }
 
     [Fact]

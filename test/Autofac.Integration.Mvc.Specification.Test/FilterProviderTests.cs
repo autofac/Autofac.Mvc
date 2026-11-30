@@ -48,34 +48,6 @@ public class FilterProviderTests : IClassFixture<DependencyResolverReplacementCo
     }
 
     [Fact]
-    public void CanRegisterSingleFilterAgainstMultipleControllersInOneStatement()
-    {
-        // Issue #33: chaining AsActionFilterFor for more than one controller in a
-        // single registration statement must not throw "An item with the same key
-        // has already been added" and must apply the filter to each controller.
-        var builder = new ContainerBuilder();
-        builder.Register(c => new TestActionFilter())
-            .AsActionFilterFor<TestController>()
-            .AsActionFilterFor<IsAControllerNot>();
-        var container = builder.Build();
-        SetupMockLifetimeScopeProvider(container);
-        var provider = new AutofacFilterProvider();
-
-        // IsAControllerNot is unrelated to TestController, so only the second
-        // registration can match it. Resolving each controller independently
-        // proves both chained registrations took effect (not just the first).
-        var otherContext = new ControllerContext { Controller = new IsAControllerNot() };
-
-        var testControllerFilters = provider.GetFilters(this._baseControllerContext, this._reflectedActionDescriptor).ToList();
-        var otherControllerFilters = provider.GetFilters(otherContext, this._reflectedActionDescriptor).ToList();
-
-        Assert.Single(testControllerFilters);
-        Assert.IsType<TestActionFilter>(testControllerFilters[0].Instance);
-        Assert.Single(otherControllerFilters);
-        Assert.IsType<TestActionFilter>(otherControllerFilters[0].Instance);
-    }
-
-    [Fact]
     public void CanRegisterSingleFilterAgainstMultipleActionsInOneStatement()
     {
         // Issue #33: the same collision occurs for action-scoped registrations
@@ -109,19 +81,31 @@ public class FilterProviderTests : IClassFixture<DependencyResolverReplacementCo
     }
 
     [Fact]
-    public void NullControllerInstanceIsSkipped()
+    public void CanRegisterSingleFilterAgainstMultipleControllersInOneStatement()
     {
-        // Issue #24: when the controller instance is null, the provider should
-        // skip filter evaluation rather than throwing a NullReferenceException,
-        // matching the behavior of the base FilterAttributeFilterProvider.
+        // Issue #33: chaining AsActionFilterFor for more than one controller in a
+        // single registration statement must not throw "An item with the same key
+        // has already been added" and must apply the filter to each controller.
         var builder = new ContainerBuilder();
+        builder.Register(c => new TestActionFilter())
+            .AsActionFilterFor<TestController>()
+            .AsActionFilterFor<IsAControllerNot>();
         var container = builder.Build();
         SetupMockLifetimeScopeProvider(container);
         var provider = new AutofacFilterProvider();
-        var controllerContext = new ControllerContext { Controller = null };
 
-        var filters = provider.GetFilters(controllerContext, this._reflectedActionDescriptor).ToList();
-        Assert.Empty(filters);
+        // IsAControllerNot is unrelated to TestController, so only the second
+        // registration can match it. Resolving each controller independently
+        // proves both chained registrations took effect (not just the first).
+        var otherContext = new ControllerContext { Controller = new IsAControllerNot() };
+
+        var testControllerFilters = provider.GetFilters(this._baseControllerContext, this._reflectedActionDescriptor).ToList();
+        var otherControllerFilters = provider.GetFilters(otherContext, this._reflectedActionDescriptor).ToList();
+
+        Assert.Single(testControllerFilters);
+        Assert.IsType<TestActionFilter>(testControllerFilters[0].Instance);
+        Assert.Single(otherControllerFilters);
+        Assert.IsType<TestActionFilter>(otherControllerFilters[0].Instance);
     }
 
     [Fact]
@@ -134,6 +118,22 @@ public class FilterProviderTests : IClassFixture<DependencyResolverReplacementCo
         var provider = new AutofacFilterProvider();
 
         var filters = provider.GetFilters(this._baseControllerContext, this._reflectedActionDescriptor).ToList();
+        Assert.Empty(filters);
+    }
+
+    [Fact]
+    public void NullControllerInstanceIsSkipped()
+    {
+        // Issue #24: when the controller instance is null, the provider should
+        // skip filter evaluation rather than throwing a NullReferenceException,
+        // matching the behavior of the base FilterAttributeFilterProvider.
+        var builder = new ContainerBuilder();
+        var container = builder.Build();
+        SetupMockLifetimeScopeProvider(container);
+        var provider = new AutofacFilterProvider();
+        var controllerContext = new ControllerContext { Controller = null };
+
+        var filters = provider.GetFilters(controllerContext, this._reflectedActionDescriptor).ToList();
         Assert.Empty(filters);
     }
 
