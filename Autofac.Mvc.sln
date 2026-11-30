@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Integration.Mvc", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Integration.Mvc.Test", "test\Autofac.Integration.Mvc.Test\Autofac.Integration.Mvc.Test.csproj", "{438022BC-2202-4F9D-A3AD-6EA84DB947D2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Integration.Mvc.Specification.Test", "test\Autofac.Integration.Mvc.Specification.Test\Autofac.Integration.Mvc.Specification.Test.csproj", "{028BEE27-0EF0-53E4-8C0E-EE6F3B5E38E5}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{68332651-45D8-43EF-8A24-314BAD10B21E}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{0B99C973-4B57-402F-85DA-579669EC6D6D}"
@@ -35,6 +37,10 @@ Global
 		{438022BC-2202-4F9D-A3AD-6EA84DB947D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{438022BC-2202-4F9D-A3AD-6EA84DB947D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{438022BC-2202-4F9D-A3AD-6EA84DB947D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{028BEE27-0EF0-53E4-8C0E-EE6F3B5E38E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{028BEE27-0EF0-53E4-8C0E-EE6F3B5E38E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{028BEE27-0EF0-53E4-8C0E-EE6F3B5E38E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{028BEE27-0EF0-53E4-8C0E-EE6F3B5E38E5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -42,6 +48,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{DD874E64-C7EC-464D-925F-CF4A709EDEEF} = {68332651-45D8-43EF-8A24-314BAD10B21E}
 		{438022BC-2202-4F9D-A3AD-6EA84DB947D2} = {0B99C973-4B57-402F-85DA-579669EC6D6D}
+		{028BEE27-0EF0-53E4-8C0E-EE6F3B5E38E5} = {0B99C973-4B57-402F-85DA-579669EC6D6D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {00D81BB0-3A31-4F38-B1DC-4FC384034777}
